@@ -1,6 +1,6 @@
 "use client";
 import { useScroll, useTransform, motion } from "framer-motion";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const Timeline = ({ data }) => {
   const ref = useRef(null);
@@ -29,29 +29,41 @@ export const Timeline = ({ data }) => {
         {data.map((item, index) => (
           <div
             key={index}
-            className="flex justify-start pt-10 md:pt-12 md:gap-10"
+            className="flex justify-start gap-4 pt-8 sm:gap-6 md:gap-8 md:pt-12"
           >
-            <div className="sticky z-40 flex flex-col items-center self-start max-w-xs md:flex-row top-40 lg:max-w-sm md:w-full">
-              <div className="absolute flex items-center justify-center w-10 h-10 rounded-full -left-[15px] bg-midnight">
-                <div className="w-4 h-4 p-2 border rounded-full bg-neutral-800 border-neutral-700" />
+            <div className="sticky top-40 z-40 flex w-8 shrink-0 self-start md:w-48">
+              <div className="absolute -left-[15px] flex size-10 items-center justify-center rounded-full bg-midnight">
+                <div className="size-4 rounded-full border border-neutral-700 bg-neutral-800 p-2" />
               </div>
-              <div className="flex-col hidden gap-2 text-xl font-bold md:flex md:pl-20 md:text-4xl text-neutral-300">
-                <h3>{item.date}</h3>
-                <h3 className="text-3xl text-neutral-400">{item.title}</h3>
-                <h3 className="text-3xl text-neutral-500">{item.job}</h3>
-              </div>
+              <p className="hidden pl-8 pt-2 text-sm font-semibold leading-5 text-neutral-400 md:block">
+                {item.date}
+              </p>
             </div>
 
-            <div className="relative w-full pl-20 pr-4 md:pl-4">
-              <div className="block mb-4 text-2xl font-bold text-left text-neutral-300 md:hidden ">
-                <h3>{item.date}</h3>
-                <h3>{item.job}</h3>
-              </div>
-              {item.contents.map((content, index) => (
-                <p className="mb-3 font-normal text-neutral-400" key={index}>
-                  {content}
-                </p>
-              ))}
+            <div className="min-w-0 flex-1 pb-6">
+              <p className="mb-2 text-xs font-semibold tracking-wide text-neutral-400 md:hidden">
+                {item.date}
+              </p>
+              <h3 className="text-lg font-semibold leading-snug text-neutral-200 sm:text-xl">
+                {item.title}
+              </h3>
+              <p className="mt-1 text-sm font-medium text-neutral-400">
+                {item.job}
+              </p>
+              <ul className="mt-4 space-y-3">
+                {item.contents.map((content, index) => (
+                  <li
+                    className="flex gap-3 text-sm leading-6 text-neutral-300 sm:text-base"
+                    key={index}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-[9px] size-1.5 shrink-0 rounded-full bg-aqua"
+                    />
+                    <span>{content}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         ))}

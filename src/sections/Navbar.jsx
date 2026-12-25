@@ -65,7 +65,7 @@ function Navigation({ onNavigate }) {
           href="#achievements"
           onClick={(e) => handleClick(e, "achievements")}
         >
-          Achievements
+          Highlights
         </a>
       </li>
       <li className="nav-li">
@@ -84,22 +84,27 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const handleCloseMenu = () => setIsOpen(false);
   return (
-    <div className="fixed inset-x-0 z-20 w-full backdrop-blur-lg bg-primary/40">
+    <div className="fixed inset-x-0 top-0 z-40 w-full border-b border-white/[0.06] bg-[#050610]/75 backdrop-blur-xl">
       <div className="mx-auto c-space max-w-7xl">
-        <div className="flex items-center justify-between py-2 sm:py-0">
+        <div className="flex items-center justify-between py-3 sm:py-3">
           <a
             href="/"
-            className="text-xl font-bold transition-colors text-neutral-400 hover:text-white"
+            className="flex items-center gap-3 text-sm font-semibold tracking-tight text-white transition-colors sm:text-base"
           >
-            Portfolio - Chayan Sehgal
+            <span className="grid size-8 place-items-center rounded-lg border border-white/10 bg-white/[0.05] font-mono text-xs text-aqua">
+              CS
+            </span>
+            Chayan Sehgal
           </a>
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="flex cursor-pointer text-neutral-400 hover:text-white focus:outline-none sm:hidden"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            className="flex cursor-pointer rounded-lg border border-white/10 bg-white/[0.04] p-2 text-neutral-300 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-aqua sm:hidden"
           >
             <img
-              src={isOpen ? "assets/close.svg" : "assets/menu.svg"}
-              className="w-6 h-6"
+              src={isOpen ? "/assets/close.svg" : "/assets/menu.svg"}
+              className="size-5"
               alt="toggle"
             />
           </button>
@@ -110,7 +115,7 @@ const Navbar = () => {
       </div>
       {isOpen && (
         <motion.div
-          className="block overflow-hidden text-center sm:hidden"
+          className="block overflow-hidden border-t border-white/[0.06] bg-[#080916]/95 text-center sm:hidden"
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
           style={{ maxHeight: "100vh" }}

@@ -1,52 +1,24 @@
-import { Canvas, useFrame } from "@react-three/fiber";
 import HeroText from "../components/HeroText";
-import { TempBackground } from "../components/TempBackground";
-import { Astronaut } from "../components/Astronaut";
-import { Float } from "@react-three/drei";
-import { useMediaQuery } from "react-responsive";
-import { easing } from "maath";
-import { Suspense } from "react";
-import Loader from "../components/Loader";
-
+import HeroProjectShowcase from "../components/HeroProjectShowcase";
 
 const Hero = () => {
-  const isMobile = useMediaQuery({ maxWidth: 853 });
   return (
     <section
       id="home"
-      className="flex items-start justify-center min-h-screen overflow-hidden md:items-start md:justify-start c-space"
+      className="relative isolate min-h-screen overflow-hidden pt-16"
     >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="hero-grid absolute inset-0 opacity-70" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(75,58,150,0.2),transparent_42%)]" />
+        <div className="absolute -right-32 top-1/4 size-[28rem] rounded-full bg-violet-500/10 blur-[100px]" />
+        <div className="absolute -left-40 bottom-0 size-[24rem] rounded-full bg-cyan-500/[0.06] blur-[100px]" />
+      </div>
+
       <HeroText />
-      <TempBackground />
-      <figure
-        className="absolute inset-0"
-        style={{ width: "100vw", height: "100vh" }}
-      >
-        <Canvas camera={{ position: [0, 1, 3] }}>
-          <Suspense fallback={<Loader />}>
-            <Float>
-              <Astronaut
-                scale={isMobile && 0.23}
-                position={isMobile && [0, -1.5, 0]}
-              />
-            </Float>
-            <Rig />
-          </Suspense>
-        </Canvas>
-      </figure>
+
+      <HeroProjectShowcase />
     </section>
   );
 };
-
-function Rig() {
-  return useFrame((state, delta) => {
-    easing.damp3(
-      state.camera.position,
-      [state.mouse.x / 10, 1 + state.mouse.y / 10, 3],
-      0.5,
-      delta,
-    );
-  });
-}
 
 export default Hero;

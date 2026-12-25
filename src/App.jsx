@@ -1,4 +1,3 @@
-import React from "react";
 import Navbar from "./sections/Navbar";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
@@ -8,20 +7,28 @@ import Testimonial from "./sections/Testimonial";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import Resume from "./sections/Resume";
+import WhyHireMe from "./sections/WhyHireMe";
+import MatrixSpotlight from "./components/MatrixSpotlight";
+import WhatsAppHireMe from "./components/WhatsAppHireMe";
 
 const App = () => {
   return (
-    <div className="container mx-auto max-w-7xl">
-      <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Experiences />
-      <Resume />
-      <Testimonial />
-      <Contact />
-      <Footer />
-    </div>
+    <>
+      <MatrixSpotlight />
+      <div className="relative z-10 w-full">
+        <Navbar />
+        <Hero />
+        <About />
+        <WhyHireMe />
+        <Projects />
+        <Experiences />
+        <Resume />
+        <Testimonial />
+        <Contact />
+        <Footer />
+      </div>
+      <WhatsAppHireMe />
+    </>
   );
 };
 

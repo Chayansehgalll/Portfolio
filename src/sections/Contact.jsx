@@ -1,8 +1,8 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import Alert from "../components/Alert";
-import { Particles } from "../components/Particles";
 import { CopyEmailButton } from "../components/CopyEmailButton";
+import TinyDrive from "../components/TinyDrive";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -53,85 +53,88 @@ const Contact = () => {
   };
 
   return (
-    <section
-      id="contact"
-      className="relative flex items-center c-space section-spacing"
-    >
-      <Particles
-        className="absolute inset-0 -z-50"
-        quantity={100}
-        ease={80}
-        color={"#ffffff"}
-        refresh
-      />
+    <section id="contact" className="relative c-space section-spacing">
       {showAlert && <Alert type={alertType} text={alertMessage} />}
-      <div className="flex flex-col items-center justify-center max-w-md p-5 mx-auto border border-white/10 rounded-2xl bg-primary">
-        <div className="flex flex-col items-start w-full gap-5 mb-10">
-          <h2 className="text-heading">Let's Talk</h2>
-          <p className="font-normal text-neutral-400">
-            Whether you're looking to build a new website, improve your existing
-            platform, or bring a unique project to life, I'm here to help
-          </p>
+      <div className="grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
+        <div className="grid gap-5 lg:col-span-9 lg:grid-cols-9 lg:gap-6">
+          <div className="lg:col-span-3">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-aqua">
+              Get in touch
+            </p>
+            <h2 className="text-heading">Let&apos;s talk.</h2>
+            <p className="mt-3 text-sm leading-6 text-neutral-400">
+              Have an AI or full-stack project in mind? Send me a note.
+            </p>
+            <div className="mt-5">
+              <CopyEmailButton />
+            </div>
+          </div>
+          <div className="lg:col-span-6">
+            <form className="w-full" onSubmit={handleSubmit}>
+              <div className="rounded-2xl border border-white/10 bg-[#080916]/80 p-4 sm:p-5">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="name" className="field-label">
+                      Full Name
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      className="field-input field-input-focus"
+                      placeholder="Your name"
+                      autoComplete="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="field-label">
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      className="field-input field-input-focus"
+                      placeholder="you@example.com"
+                      autoComplete="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <label htmlFor="message" className="field-label">
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="3"
+                    className="field-input field-input-focus"
+                    placeholder="What would you like to build?"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="mt-4 min-h-11 rounded-lg bg-radial from-lavender to-royal px-5 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 disabled:opacity-50"
+                >
+                  {isLoading ? "Sending..." : "Send message"}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-        <form className="w-full" onSubmit={handleSubmit}>
-          <div className="mb-5">
-            <label htmlFor="name" className="feild-label">
-              Full Name
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              className="field-input field-input-focus"
-              placeholder="John Doe"
-              autoComplete="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <div className="mb-5">
-            <label htmlFor="email" className="feild-label">
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              className="field-input field-input-focus"
-              placeholder="JohnDoe@email.com"
-              autoComplete="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <div className="mb-5">
-            <label htmlFor="message" className="feild-label">
-              Message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              type="text"
-              rows="4"
-              className="field-input field-input-focus"
-              placeholder="Share your thoughts..."
-              autoComplete="message"
-              value={formData.message}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full px-1 py-3 text-lg text-center rounded-md cursor-pointer bg-radial from-lavender to-royal hover-animation disabled:opacity-50"
-          >
-            {isLoading ? "Sending..." : "Send Message"}
-          </button>
-        </form>
-        <CopyEmailButton />
+        <div className="lg:col-span-3">
+          <TinyDrive />
+        </div>
       </div>
     </section>
   );

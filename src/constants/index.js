@@ -19,66 +19,84 @@ export const mySocials = [
 export const myProjects = [
   {
     id: 1,
-    title: "TalentX - Recruitment Portal",
+    title: "Interactive AI Portfolio & Persona Assistant",
     description:
-      "A comprehensive recruitment ecosystem designed to streamline hiring workflows for multiple organizational personas.",
+      "A streaming AI representative grounded in my technical background and built to answer recruiter questions.",
     subDescription: [
-      "Architected a multi-persona dashboard for GDL, VH, RMG, and Hiring Managers using React and Node.js.",
-      "Developed complex UI components with Tailwind CSS, ensuring a consistent design language across the platform.",
-      "Optimized state management using React Hooks to handle large-scale recruitment data in real-time.",
-      "Implemented a seamless feedback loop system between candidates and internal hiring teams.",
+      "Deployed real-time recruiter Q&A with token streaming and sub-300ms latency using Groq LPU inference.",
+      "Added system-prompt guardrails for factual, first-person answers and out-of-scope requests.",
+      "Grounded responses in technical background information without retrieval latency overhead.",
     ],
-    href: "",
-    logo: "",
-    image: "/assets/projects/tx.png",
-    tags: [
-      { id: 1, name: "React", path: "/assets/logos/react.svg" },
-      { id: 2, name: "Node.js", path: "/assets/logos/nodejs.jpeg" },
-      { id: 3, name: "TailwindCSS", path: "/assets/logos/tailwindcss.svg" },
-      { id: 4, name: "SQL", path: "/assets/logos/sql.png" },
+    links: [
+      { label: "Live Assistant", href: "https://ai-engineer-sooty.vercel.app/" },
     ],
+    tags: ["React", "Python", "FastAPI", "Groq API", "Prompt Engineering"],
+    category: "GenAI assistant",
+    accent: "violet",
+    visual: ["AI PERSONA", "RECRUITER Q&A", "TOKEN STREAMING"],
   },
   {
     id: 2,
-    title: "AI-Powered ATS Resume Scorer",
+    title: "Multi-Agent Supervisor & Calculation Engine",
     description:
-      "A smart tool that leverages Generative AI to analyze resumes against job descriptions for better hiring accuracy.",
+      "A supervisor-based orchestration loop that delegates tasks to search and math agents through structured tool calls.",
     subDescription: [
-      "Integrated Gemini API to perform semantic analysis on resumes and calculate matching scores.",
-      "Built a modern, responsive frontend with React and Vite for lightning-fast performance.",
-      "Created a detailed parsing engine to extract key skills and professional experience automatically.",
-      "Deployed a clean, intuitive UI using Tailwind CSS to visualize scoring metrics and feedback.",
+      "Built the multi-agent loop from raw LLM API calls, using structured JSON tool schemas for delegation.",
+      "Integrated Tavily web search and a security-hardened arithmetic engine with regex validation and isolated execution scopes.",
+      "Added forced synthesis at delegation limits to prevent infinite loops and unnecessary token use.",
     ],
-    href: "",
-    logo: "",
-    image: "/assets/projects/ats1.png",
-    tags: [
-      { id: 1, name: "Gemini AI", path: "/assets/logos/gemini.svg" },
-      { id: 2, name: "React", path: "/assets/logos/react.svg" },
-      { id: 3, name: "Vite", path: "/assets/logos/vitejs.svg" },
-      { id: 4, name: "Node.js", path: "/assets/logos/nodejs.jpeg" },
+    links: [
+      {
+        label: "View GitHub",
+        href: "https://github.com/Chayansehgalll/AI-adv/tree/main/Pratyush/multi-agent",
+      },
     ],
+    tags: ["Python", "Groq API", "Tavily", "JSON Schema", "Tool Calling"],
+    category: "Agentic systems",
+    accent: "cyan",
+    visual: ["SUPERVISOR", "SEARCH AGENT", "MATH AGENT"],
   },
   {
     id: 3,
-    title: "Real-time Chat Application",
+    title: "Stateful Workflow Order Agent",
     description:
-      "A full-stack communication platform featuring instant messaging and real-time status updates.",
+      "A LangGraph workflow that coordinates order validation, inventory, cooking, and delivery.",
     subDescription: [
-      "Built the core communication engine using Socket.io and Node.js for low-latency messaging.",
-      "Designed a sleek, mobile-first interface with Tailwind CSS and React.",
-      "Implemented secure JWT-based authentication to protect user conversations.",
-      "Optimized data persistence with MongoDB for fast message retrieval and history.",
+      "Built a five-node StateGraph with TypedDict state and conditional routing.",
+      "Handled out-of-stock items, partial quantities, and execution failures with retry counters.",
+      "Combined LLM extraction with a rule-based fallback for API timeouts.",
     ],
-    href: "https://fe-repos.vercel.app/login",
-    logo: "",
-    image: "/assets/projects/chat.png",
-    tags: [
-      { id: 1, name: "Socket.io", path: "/assets/logos/socket.png" },
-      { id: 2, name: "React", path: "/assets/logos/react.svg" },
-      { id: 3, name: "Node.js", path: "/assets/logos/nodejs.jpeg" },
-      { id: 4, name: "TailwindCSS", path: "/assets/logos/tailwindcss.svg" },
+    links: [
+      {
+        label: "View GitHub",
+        href: "https://github.com/Chayansehgalll/AI-adv/tree/main/Pratyush/restaurant_agent",
+      },
     ],
+    tags: ["Python", "LangGraph", "LangChain", "Groq"],
+    category: "LangGraph workflow",
+    accent: "amber",
+    visual: ["VALIDATE ORDER", "CHECK INVENTORY", "COOK & DELIVER"],
+  },
+  {
+    id: 4,
+    title: "Rivanto Mattress",
+    description:
+      "A full-stack shopping experience with server-authoritative pricing and secure Razorpay checkout.",
+    subDescription: [
+      "Built product, checkout, and payment workflows with Next.js, Node.js, and TypeScript.",
+      "Resolved product prices exclusively on the backend to prevent client-side price manipulation.",
+      "Verified Razorpay payments with HMAC-SHA256 signatures, timing-safe comparison, and server-side order validation.",
+    ],
+    links: [
+      {
+        label: "Visit Rivanto",
+        href: "https://rivanto-mattresses.netlify.app/",
+      },
+    ],
+    tags: ["Next.js", "Node.js", "TypeScript", "Razorpay", "Tailwind CSS"],
+    category: "Full-stack commerce",
+    accent: "emerald",
+    visual: ["SERVER-VERIFIED PRICE", "RAZORPAY CHECKOUT", "HMAC SIGNATURE"],
   },
 ];
 
@@ -86,76 +104,59 @@ export const experiences = [
   {
     title: "Junior Software Engineer",
     job: "Innova Solutions",
-    date: "August 2025 - Present",
+    date: "Aug 2025 - Present",
     contents: [
-      "Spearheading frontend development using React.js and Tailwind CSS, focusing on building scalable UI components.",
-      "Collaborating with cross-functional teams to deliver high-quality code and optimize system architecture.",
-      "Refining user workflows and ensuring technical feasibility of UI/UX designs.",
-      "Transitioned from a successful internship to a full-time role, contributing to mission-critical internal tools.",
+      "Contributed to TalentX, building real-time candidate tracking dashboards, user workflows, and API-integrated features.",
+      "Reduced page load time from 3.2s to 2.1s (34%) through React state optimization and route-level code splitting.",
+      "Built a TypeScript design system with 25+ reusable components used across 3 product repositories.",
+      "Contributed GitHub Actions lint and formatting checks; the team recorded zero rollbacks across 6 sprint cycles.",
     ],
   },
   {
-    title: "Software Engineer Intern",
+    title: "Software Development Engineer Intern",
     job: "Innova Solutions",
-    date: "October 2024 - August 2025",
+    date: "Oct 2024 - Jul 2025",
     contents: [
-      "Developed the 'TalentX' recruitment portal, focusing on React-based frontend modules.",
-      "Assisted in the design and deployment of several internal dashboard features.",
-      "Gained hands-on experience in full-stack development, utilizing Node.js for backend services.",
-      "Mastered Tailwind CSS for rapid prototyping and production-ready styling.",
+      "Delivered 12+ frontend features and resolved 20+ JIRA tickets as part of a 9-member Agile team.",
+      "Improved Largest Contentful Paint from 4.8s to 2.1s (56%) through targeted performance optimization.",
+      "Debugged and tested application changes in collaboration with developers and QA.",
     ],
   },
 ];
 export const resumeLink =
-  "https://drive.google.com/file/d/1hfMr5gcB2gk5jqplAcJptMw0_A2Db1AW/view?usp=drive_link";
+  "/assets/Chayan_Sehgal_GenAI_Engineer.pdf";
+export const resumeViewLink =
+  "https://drive.google.com/file/d/1jZsu1WxD2f1r4YQrf1m0_FcfJ0b8JutM/view?usp=sharing";
 
 export const reviews = [
   {
-    name: "9.31 CGPA",
-    username: "College Achievement",
-    body: "Maintained an outstanding academic record throughout my engineering studies",
-    img: "https://robohash.org/cgpa",
+    name: "9.31 / 10 CGPA",
+    username: "Chitkara University",
+    body: "B.E. in Computer Science; listed in the top 5% of the graduating class.",
   },
   {
-    name: "350+ DSA Problems",
-    username: "Problem Solving",
-    body: "Solved over 350 Data Structures & Algorithms problems on various platforms",
-    img: "https://robohash.org/dsa",
+    name: "34% faster page loads",
+    username: "Innova Solutions",
+    body: "Reduced page load time from 3.2 seconds to 2.1 seconds.",
   },
   {
-    name: "Data Structures & Algorithms",
-    username: "Coursera",
-    body: "Completed comprehensive certification in DSA from Coursera",
-    img: "https://robohash.org/coursera",
+    name: "25+ reusable components",
+    username: "Innova Solutions",
+    body: "Built a TypeScript design system used across 3 product repositories.",
   },
   {
-    name: "Software Engineering Specialization",
-    username: "IBM",
-    body: "Earned Software Engineering Specialization certificate from IBM",
-    img: "https://robohash.org/ibm",
+    name: "Zero rollbacks",
+    username: "6 sprint cycles",
+    body: "Contributed GitHub Actions lint and formatting checks to the delivery workflow.",
   },
   {
-    name: "Data Structures & Algorithms",
-    username: "Infosys",
-    body: "Completed DSA certification from Infosys Springboard",
-    img: "https://robohash.org/infosys",
+    name: "12+ features delivered",
+    username: "Innova Solutions",
+    body: "Shipped frontend features while collaborating across a 9-member Agile team.",
   },
   {
-    name: "Java Masterclass",
-    username: "Infosys",
-    body: "Completed Java Masterclass program from Infosys Springboard",
-    img: "https://robohash.org/java",
-  },
-  {
-    name: "Introduction to Web Development",
-    username: "Coursera",
-    body: "Earned certification in Introduction to Web Development from Coursera",
-    img: "https://robohash.org/webdev",
-  },
-  {
-    name: "Intern to Full-Time",
-    username: "Career Growth",
-    body: "Successfully transitioned from Software Engineering Intern to Junior Software Engineer",
-    img: "https://robohash.org/career",
+    name: "56% faster LCP",
+    username: "Innova Solutions",
+    body: "Improved Largest Contentful Paint from 4.8 seconds to 2.1 seconds.",
   },
 ];

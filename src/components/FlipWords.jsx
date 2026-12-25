@@ -1,5 +1,5 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
 export const FlipWords = ({ words, duration = 3000, className }) => {
@@ -14,10 +14,9 @@ export const FlipWords = ({ words, duration = 3000, className }) => {
   }, [currentWord, words]);
 
   useEffect(() => {
-    if (!isAnimating)
-      setTimeout(() => {
-        startAnimation();
-      }, duration);
+    if (isAnimating) return undefined;
+    const timeoutId = window.setTimeout(startAnimation, duration);
+    return () => window.clearTimeout(timeoutId);
   }, [isAnimating, duration, startAnimation]);
 
   return (
@@ -26,7 +25,7 @@ export const FlipWords = ({ words, duration = 3000, className }) => {
         setIsAnimating(false);
       }}
     >
-      <motion.div
+      <motion.span
         initial={{
           opacity: 0,
           y: 10,
@@ -80,7 +79,7 @@ export const FlipWords = ({ words, duration = 3000, className }) => {
             <span className="inline-block">&nbsp;</span>
           </motion.span>
         ))}
-      </motion.div>
+      </motion.span>
     </AnimatePresence>
   );
 };

@@ -48,11 +48,37 @@
   }
 }
 body {
-  background: #030412;
+  background:
+    radial-gradient(
+      ellipse 65vw 75vh at 0% 28%,
+      rgb(31 53 112 / 26%),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 62vw 75vh at 100% 56%,
+      rgb(12 64 82 / 23%),
+      transparent
+    ),
+    radial-gradient(ellipse at 50% -20%, rgb(79 70 145 / 22%), transparent 48%),
+    linear-gradient(180deg, #080916 0%, #030412 48%, #070916 100%);
+  background-attachment: fixed;
   font-family: "Funnel Display", sans-serif;
   color: white;
   scroll-behavior: smooth;
   overflow-x: hidden;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to left, black, transparent 85%);
+}
+
+::selection {
+  color: #080a16;
+  background: #8de9ed;
 }
 
 .c-space {
@@ -64,11 +90,11 @@ body {
 }
 
 .section-spacing {
-  @apply min-h-screen mt-20 md:mt-30;
+  @apply mt-20 md:mt-28;
 }
 
 .text-heading {
-  @apply font-bold text-3xl md:text-4xl;
+  @apply text-3xl font-semibold tracking-tight md:text-4xl;
 }
 
 .headtext {
@@ -114,14 +140,14 @@ body {
 }
 
 .grid-default-color {
-  @apply p-6 bg-gradient-to-b from-storm to-indigo rounded-2xl;
+  @apply rounded-2xl border border-white/[0.06] bg-gradient-to-b from-storm/90 to-indigo/90 p-6;
 }
 
 .grid-special-color {
-  @apply p-6 bg-gradient-to-b from-royal to-lavender rounded-2xl;
+  @apply rounded-2xl border border-white/10 bg-gradient-to-br from-royal to-lavender p-6;
 }
 .grid-black-color {
-  @apply p-6 bg-gradient-to-tl from-[#3A3A3A] via-[#242424] to-[#3A3A3A] rounded-2xl;
+  @apply rounded-2xl border border-white/[0.06] bg-gradient-to-br from-[#252638] via-[#111320] to-[#181827] p-6;
 }
 
 /* Contact Section*/
@@ -135,4 +161,85 @@ body {
 
 .field-input-focus {
   @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20;
+}
+
+.matrix-trail-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.car-drive-field {
+  position: relative;
+  height: 140px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgb(34 211 238 / 8%), rgb(167 139 250 / 8%));
+}
+
+.car-roadway {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 38px;
+  transform: translateY(-50%);
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  background: linear-gradient(180deg, #17202c, #101722 48%, #17202c);
+}
+
+.car-roadway::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  transform: translateY(-50%);
+  border-top: 2px dashed rgb(165 243 252 / 35%);
+  content: "";
+}
+
+.car-drive-track {
+  position: absolute;
+  inset: 0 44px 0 0;
+  transform: translateX(-100%);
+}
+
+.car-drive-icon {
+  position: absolute;
+  top: 50%;
+  right: -44px;
+  width: 44px;
+  height: 30px;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 0 8px rgb(103 232 249 / 35%));
+}
+
+.car-driving {
+  animation: car-driving 2.8s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+  will-change: transform;
+}
+
+@keyframes car-driving {
+  0%,
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (min-width: 768px) {
+  .matrix-trail-canvas {
+    height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car-driving {
+    animation-duration: 1ms;
+  }
 }
